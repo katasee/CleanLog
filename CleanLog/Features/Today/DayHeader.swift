@@ -8,8 +8,6 @@ struct DayHeader: Equatable {
 
 extension DayHeader {
     init(day: DayKey, kind: DayKind, calendar: Calendar, locale: Locale) {
-        let weekday = DayFormat.weekday(day, calendar: calendar, locale: locale)
-        let dayAndMonth = DayFormat.dayAndMonth(day, calendar: calendar, locale: locale)
         switch kind {
         case .today:
             self.init(
@@ -17,16 +15,10 @@ extension DayHeader {
                 subtitle: DayFormat.weekdayAndDate(day, calendar: calendar, locale: locale),
                 isToday: true
             )
-        case .past:
+        case .past, .future:
             self.init(
-                title: dayAndMonth,
-                subtitle: String(localized: .todayHeaderPast(weekday), locale: locale),
-                isToday: false
-            )
-        case .future:
-            self.init(
-                title: dayAndMonth,
-                subtitle: String(localized: .todayHeaderFuture(weekday), locale: locale),
+                title: DayFormat.dayAndMonth(day, calendar: calendar, locale: locale),
+                subtitle: DayFormat.weekday(day, calendar: calendar, locale: locale),
                 isToday: false
             )
         }
