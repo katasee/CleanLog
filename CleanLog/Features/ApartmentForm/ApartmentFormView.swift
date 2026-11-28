@@ -173,12 +173,10 @@ struct ApartmentFormView: View {
     private enum Layout {
         static let margin: CGFloat = 20
         static let maxCardWidth: CGFloat = 480
-        static let hiddenScale: CGFloat = 0.94
     }
 
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel: ApartmentFormViewModel
-    @State private var isShown = false
     @FocusState private var isNameFocused: Bool
 
     init(viewModel: ApartmentFormViewModel) {
@@ -186,49 +184,30 @@ struct ApartmentFormView: View {
     }
 
     var body: some View {
-        ZStack {
-            Rectangle()
-                .fill(.ultraThinMaterial)
-                .ignoresSafeArea()
-                .opacity(isShown ? 1 : 0)
-            ScrollView {
-                FormCard(
-                    viewModel: viewModel,
-                    isNameFocused: $isNameFocused,
-                    onCancel: close,
-                    onSave: requestSave
-                )
-                .frame(maxWidth: Layout.maxCardWidth)
-                .padding(Layout.margin)
-                .frame(maxWidth: .infinity)
-                .opacity(isShown ? 1 : 0)
-                .scaleEffect(isShown ? 1 : Layout.hiddenScale)
-                .allowsHitTesting(isShown)
-            }
-            .defaultScrollAnchor(.center, for: .alignment)
-            .scrollBounceBehavior(.basedOnSize)
+        ScrollView {
+            FormCard(
+                viewModel: viewModel,
+                isNameFocused: $isNameFocused,
+                onCancel: close,
+                onSave: requestSave
+            )
+            .frame(maxWidth: Layout.maxCardWidth)
+            .padding(Layout.margin)
+            .frame(maxWidth: .infinity)
         }
-        .presentationBackground(.clear)
+        .scrollBounceBehavior(.basedOnSize)
+        .screenBackground([])
         .accessibilityAction(.escape, close)
         .alert(viewModel.errorMessage ?? "", isPresented: $viewModel.isShowingError) {}
-        .onAppear(perform: appear)
+        .onAppear(perform: focusName)
     }
 
-    private func appear() {
+    private func focusName() {
         isNameFocused = viewModel.isAdding
-        withAnimation(.snappy) {
-            isShown = true
-        }
     }
 
     private func close() {
-        withAnimation(.snappy) {
-            isShown = false
-        } completion: {
-            withTransaction(\.disablesAnimations, true) {
-                dismiss()
-            }
-        }
+        dismiss()
     }
 
     private func requestSave() {
