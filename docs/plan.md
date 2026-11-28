@@ -904,6 +904,7 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 |---|---|---|---|---|---|---|
 | 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
 | 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~37 | merged (PR #60) | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
+| 59 | `feature/CL-59-form-sheet` | `main` | follow-up (spec → Follow-up CL-59) | ~170 | done, PR open | done — SwiftUI self-pass clean; seen on iOS 26.1 (light, dark, AX5) and 18.6 |
 
 Notes for the sessions:
 
@@ -927,11 +928,18 @@ Notes for the sessions:
   (spec → Follow-up). `ShowTodayButton` lost its glass and padding: accent `subheadline` semibold, 44 pt target,
   trailing-aligned. The launch spec moves to CL-59.
 
+- CL-59 (2026-11-29): the form sheet fits its content (spec → Follow-up CL-59). Frame by frame on the iOS 26.1
+  simulator the sheet opens at its final height and the keyboard lifts it without a resize. On the iOS 18.6
+  simulator a build for that device fails on the empty `AppIcon` set (a generic build passes), so the app built for
+  the generic destination was installed there; focus from `onAppear` did not take on 18 → `.task`. The redundant
+  `accessibilityAction(.escape)` went with the old buttons. **Not mine, left untouched:** `AppIcon.png`,
+  `AppIcon-Dark.png` and the icon set's `Contents.json` appeared in the working tree during this branch.
+
 **NEXT:** Feature 11 (first launch, app icon, privacy policy, TestFlight, App Store submission — the user wants
-the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-59-launch-spec`; that branch also
+the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-60-launch-spec`; that branch also
 deletes the iCloud plan and design files and the day-polish plan.
 
-Next free branch number: **CL-60** (CL-16…59 are used or reserved above; CL-26 is the iCloud product-spec
+Next free branch number: **CL-61** (CL-16…60 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
 
 ## Roadmap (v1)
