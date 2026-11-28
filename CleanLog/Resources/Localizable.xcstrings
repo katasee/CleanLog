@@ -2187,23 +2187,6 @@
         }
       }
     },
-    "today.header.future" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · upcoming day"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · майбутній день"
-          }
-        }
-      }
-    },
     "today.header.next" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2217,23 +2200,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Наступний день"
-          }
-        }
-      }
-    },
-    "today.header.past" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · past day"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · минулий день"
           }
         }
       }

@@ -40,7 +40,8 @@ the Screen and Sheet sections where they disagree.
    above the tab bar, in the empty state and over the list alike. The list scrolls under it and its
    last row stays reachable. The toolbar `+` goes: one action, one button. The empty state keeps its
    icon and «Поки ти не маєш жодної квартири» but loses its own button.
-2. **The form is a centered popup over a blurred screen**, not a bottom sheet. It covers the whole
+2. *Superseded 2026-11-28 (CL-57): the form is a standard system sheet — the popup's own fade, scale and
+   the keyboard made it jump on a phone.* **The form is a centered popup over a blurred screen**, not a bottom sheet. It covers the whole
    app, the tab bar included, so nothing behind it can be tapped. The card fades and scales in and
    out; the keyboard pushes it up; at the largest text sizes it scrolls. A tap on the blurred
    backdrop does nothing (a stray touch must not discard what was typed); there is no swipe to

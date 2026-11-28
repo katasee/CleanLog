@@ -91,7 +91,7 @@ struct DayPlanView: View {
                 }
             }
         }
-        .fullScreenCover(item: $viewModel.newApartmentForm, content: ApartmentFormView.init)
+        .sheet(item: $viewModel.newApartmentForm, content: ApartmentFormView.init)
         .alert(viewModel.errorMessage ?? "", isPresented: $viewModel.isShowingError) {}
         .task {
             await viewModel.observe()

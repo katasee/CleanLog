@@ -54,5 +54,6 @@ their own; a later full screen picks one when it is built.
   simulator so it looks like the canvas.
 - The circles are decoration: hidden from accessibility and not hit-testable.
 - The placement values live next to each screen (`TodayView`, `StatsView`, `ApartmentsView`).
-- The Apartments form's popup keeps its material backdrop; it now blurs the circles too.
+- The Apartments form's popup keeps its material backdrop; it now blurs the circles too. (Since CL-57 the form is
+  a system sheet on the plain `Background`.)
 - On this branch, the finished apartments plan file is deleted (Feature 3 is merged).

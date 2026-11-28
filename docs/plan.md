@@ -793,7 +793,7 @@ Notes for the sessions:
   `StatsView` each declared the same route struct — now one `ReportRoute` in `Features/Report/`. Build, full tests
   (388 cases), lint and a Release build green.
 
-## Feature 10 — iCloud sync
+## Feature 10 — iCloud sync (code done; phone check open)
 
 Plan: `docs/superpowers/plans/2026-11-26-icloud-sync.md` · Spec: `docs/superpowers/specs/2026-11-26-icloud-sync-design.md`
 (product spec → iCloud sync, decided 2026-11-24 in CL-26).
@@ -823,7 +823,7 @@ Brainstorm decisions (the user, 2026-11-26):
 | 53 | `feature/CL-53-merge-rules` | `main` | 1–2 | ~495 | merged (PR #55) | done — SOLID: 1 fix (below) |
 | 54 | `feature/CL-54-store-merge` | `main` | 3–4 | ~310 | merged (PR #56) | done — SOLID: 1 fix (below) · **delete the app from the simulator and the phone** (schema changed in place) |
 | 55 | `feature/CL-55-icloud-on` | `main` | 5–6 (+ the storage-full spec) | ~400 | merged (PR #57) | done — concurrency clean; SOLID: 1 fix; phone round trip not checked (below) |
-| 56 | `feature/CL-56-icloud-line` | `main` | 6b, 7–8 | ~490 (the natural end of the feature) | done, PR open | done — concurrency clean; SwiftUI clean; SOLID: 1 fix (below) |
+| 56 | `feature/CL-56-icloud-line` | `main` | 6b, 7–8 | ~490 (the natural end of the feature) | merged (PR #58) | done — concurrency clean; SwiftUI clean; SOLID: 1 fix (below) |
 
 Notes for the sessions:
 
@@ -893,7 +893,40 @@ Notes for the sessions:
   open Settings without taps) and on her phone — open Settings there: it should read the full-storage line while
   her iCloud is full, and «Синхронізовано з iCloud» once space is freed; then the iCloud round trip (CL-55 notes).
 
-Next free branch number: **CL-57** (CL-16…56 are used or reserved above; CL-26 is the iCloud product-spec
+## Day polish before the App Store (2026-11-28)
+
+Plan: `docs/superpowers/plans/2026-11-28-day-polish.md` · Spec: `docs/superpowers/specs/2026-11-28-day-polish-design.md`.
+Three things the user saw on her phone, fixed before Feature 11: the add-apartment popup jumped and faded in
+unevenly, the pressed calendar button was cut off, and a past day's date wrapped. The user chose a system sheet
+for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сьогодні] / 27 листопада (📅)».
+
+| CL | Branch | Base | Plan tasks | Size | Status | Review |
+|---|---|---|---|---|---|---|
+| 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~420 with docs (a fix set, the natural end) | done, PR open | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
+
+Notes for the sessions:
+
+- CL-57 (2026-11-28): Tasks 1–4 as planned, with these deviations. **Clipping:** a probe (the calendar button
+  scaled 1.4 on the iOS 26.1 simulator) showed the list cell clips it; negative row insets did not widen the cell,
+  so the header is now the first `Section`'s `header:`, which does not clip. **Accessibility sizes:** the section
+  header cut the title to «27 листоп…», so at accessibility sizes both header rows stack (`AnyLayout`, as
+  `FormRowStyle`) and the title and subtitle wrap (`fixedSize` vertical). **Form sheet:** the default large sheet —
+  a `.medium` one grew to large when the keyboard rose on the iPhone 16 (a second motion, the jump the user
+  disliked); on the SE Save stays above the keyboard. The sheet gets `.screenBackground([])`: on the system white
+  the white form card vanished. Focus from `onAppear` works on iOS 26.1. Final review (fresh reviewer): this
+  table was missing and the subtitle could still be cut at AX5 → both fixed. Debug and Release build, full tests
+  and lint green.
+- Deferred (the user decides): swiping the form sheet down discards what was typed, like Cancel (the cover could
+  not be swiped away; `interactiveDismissDisabled` while the draft changed would stop it); the name-field focus and
+  the double tap on Save during the dismiss are not checked on iOS 18; the redundant `accessibilityAction(.escape)`
+  on the form stays. **Check on her phone:** the form from Apartments and from the day plan, and a long press on
+  the calendar button.
+
+**NEXT:** Feature 11 (first launch, app icon, privacy policy, TestFlight, App Store submission — the user wants
+the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-58-launch-spec`; that branch also
+deletes the iCloud plan and design files and the day-polish plan.
+
+Next free branch number: **CL-59** (CL-16…58 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
 
 ## Roadmap (v1)

@@ -30,7 +30,6 @@ struct DayHeaderView: View {
     private enum Layout {
         static let titleSpacing: CGFloat = 2
         static let stepSpacing: CGFloat = 0
-        static let actionSpacing: CGFloat = 8
     }
 
     let header: DayHeader
@@ -38,9 +37,11 @@ struct DayHeaderView: View {
     let onShowToday: () -> Void
     let onShowCalendar: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(alignment: .bottom) {
-            VStack(alignment: .leading, spacing: Layout.titleSpacing) {
+        VStack(alignment: .leading, spacing: Layout.titleSpacing) {
+            rowLayout {
                 HStack(spacing: Layout.stepSpacing) {
                     StepButton(
                         systemImage: "chevron.left",
@@ -50,22 +51,25 @@ struct DayHeaderView: View {
                     Text(verbatim: header.subtitle)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     StepButton(
                         systemImage: "chevron.right",
                         label: .todayHeaderNext,
                         action: stepForward
                     )
                 }
-                Text(verbatim: header.title)
-                    .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(Color.ink)
-                    .accessibilityAddTraits(.isHeader)
-            }
-            Spacer(minLength: 0)
-            HStack(spacing: Layout.actionSpacing) {
+                .frame(maxWidth: .infinity, alignment: .leading)
                 if !header.isToday {
                     ShowTodayButton(action: onShowToday)
                 }
+            }
+            rowLayout {
+                Text(verbatim: header.title)
+                    .font(.largeTitle.weight(.bold))
+                    .foregroundStyle(Color.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityAddTraits(.isHeader)
                 GlassIconButton(
                     systemImage: "calendar",
                     label: .todayHeaderCalendar,
@@ -73,6 +77,12 @@ struct DayHeaderView: View {
                 )
             }
         }
+    }
+
+    private var rowLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Layout.titleSpacing))
+            : AnyLayout(HStackLayout())
     }
 
     private func stepBack() {

@@ -58,7 +58,7 @@ struct ApartmentsView: View {
             }
             .modifier(DeletionConfirmation(viewModel: viewModel))
             .alert(viewModel.errorMessage ?? "", isPresented: $viewModel.isShowingError) {}
-            .fullScreenCover(item: $viewModel.sheet) { sheet in
+            .sheet(item: $viewModel.sheet) { sheet in
                 ApartmentFormView(viewModel: viewModel.makeFormViewModel(for: sheet))
             }
             .sheet(isPresented: $isShowingSettings) {
@@ -75,9 +75,7 @@ struct ApartmentsView: View {
     }
 
     private func add() {
-        withTransaction(\.disablesAnimations, true) {
-            viewModel.add()
-        }
+        viewModel.add()
     }
 }
 
@@ -118,9 +116,7 @@ private struct ApartmentList: View {
     }
 
     private func edit(_ id: UUID) {
-        withTransaction(\.disablesAnimations, true) {
-            viewModel.edit(id)
-        }
+        viewModel.edit(id)
     }
 }
 

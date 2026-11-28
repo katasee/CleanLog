@@ -92,7 +92,7 @@ The same screen for any later date, reached by › or the calendar — for plann
 
 The same screen for any earlier date, reached by ‹ or the calendar.
 
-- The title is the date ("12 листопада"), the subtitle the weekday and "минулий день", and a
+- The title is the date ("12 листопада"), the subtitle the weekday, and a
   **Сьогодні** button jumps back.
 - The timer card shows the day's total ("5:10", "07:30 – 13:05 · пауза 25 хв") with **Змінити** to
   set the duration by hand (for a forgotten timer).

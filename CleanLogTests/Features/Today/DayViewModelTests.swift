@@ -74,7 +74,7 @@ struct DayViewModelTests {
             pastHeader
                 == DayHeader(
                     title: "12 листопада",
-                    subtitle: "Четвер · минулий день",
+                    subtitle: "Четвер",
                     isToday: false
                 )
         )
@@ -84,7 +84,7 @@ struct DayViewModelTests {
             futureHeader
                 == DayHeader(
                     title: "14 листопада",
-                    subtitle: "Субота · майбутній день",
+                    subtitle: "Субота",
                     isToday: false
                 )
         )
@@ -96,7 +96,7 @@ struct DayViewModelTests {
             viewModel.header
                 == DayHeader(
                     title: "November 12",
-                    subtitle: "Thursday · past day",
+                    subtitle: "Thursday",
                     isToday: false
                 )
         )
