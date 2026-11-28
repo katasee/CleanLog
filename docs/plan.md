@@ -960,9 +960,10 @@ Brainstorm decisions (the user, 2026-11-29):
 |---|---|---|---|---|---|---|
 | 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | merged (PR #63) | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
 | 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~330 (site, workflow, docs) | merged (PR #64); Pages run green, all three URLs 200 | done — policy against the spec: 1 fix (below); no Swift |
-| 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~250 (the natural end of this part) | not started | `swiftui-pro` |
+| 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~145 (the natural end of this part) | done, PR open | done — swiftui-pro and SOLID / clean-code: no findings |
 
-**NEXT:** CL-63 on `feature/CL-63-release-config` (created from `main`): plan Tasks 2–3.
+**NEXT:** after CL-63 merges, the next part of Feature 11 (screenshots, the App Store Connect record, the CloudKit
+schema deploy, the upload): brainstorm first.
 
 Notes for the sessions:
 
@@ -976,6 +977,17 @@ Notes for the sessions:
   which contradicted iCloud sync → it now names iCloud sync and the report as the only places data goes.
   HTML structure, `lang` attributes, link text and the workflow's permissions (`contents: read`, `pages: write`,
   `id-token: write`) clean.
+
+- CL-63 (2026-11-29): Tasks 2 and 3 as planned, test-first. `PrivacyInfo.xcprivacy` sits in `Resources/` and
+  reaches the bundle through the synchronized folder (the Release `.app` contains it, and Info.plist has
+  `ITSAppUsesNonExemptEncryption` = 0); `ReleaseConfigurationTests` (3 tests) read both from `Bundle.main`.
+  `AppDependencies.privacyPolicyURL` is a `static let` built with `guard … preconditionFailure`, passed into
+  `SettingsViewModel.init` and shown by `SettingsPrivacySection` (a `Link` around a `Label` with `hand.raised`,
+  accent text and glyph, `Card` row) right above the version footer. Deviation: one extra `#Preview("Largest
+  text")` at `.accessibility5` for Review Focus 3. Reviews: `swiftui-pro` on the Settings diff and the SOLID /
+  clean-code pass — nothing to fix. Full run 384 tests green, lint clean, Release build for `generic/platform=iOS`
+  green. Not checked by eye: the preview in light, dark and AX5 (no preview renderer in the session) — the user
+  checks the row on the phone and that it opens the policy in Safari.
 
 Next free branch number: **CL-64** (CL-16…63 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
