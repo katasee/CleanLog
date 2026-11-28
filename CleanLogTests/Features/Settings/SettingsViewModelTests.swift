@@ -12,6 +12,7 @@ struct SettingsViewModelTests {
         permission: any NotificationPermission = FakeNotificationPermission(),
         cloudAccount: any CloudAccount = FakeCloudAccount(),
         version: AppVersion = AppVersion(number: "1.0", build: "7"),
+        privacyPolicyURL: URL = URL(filePath: "/policy"),
         locale: Locale = Locale(identifier: "uk_UA")
     ) -> SettingsViewModel {
         SettingsViewModel(
@@ -19,6 +20,7 @@ struct SettingsViewModelTests {
             permission: permission,
             cloudAccount: cloudAccount,
             version: version,
+            privacyPolicyURL: privacyPolicyURL,
             calendar: .warsaw,
             locale: locale
         )
@@ -41,6 +43,11 @@ struct SettingsViewModelTests {
     private func turnOn(_ viewModel: SettingsViewModel) async {
         viewModel.isReminderOn = true
         await viewModel.reminderSwitchChanged()
+    }
+
+    @Test func exposesThePrivacyPolicyItWasGiven() {
+        let policy = URL(filePath: "/elsewhere")
+        #expect(makeViewModel(privacyPolicyURL: policy).privacyPolicyURL == policy)
     }
 
     @Test func showsTheStoredSettings() async {

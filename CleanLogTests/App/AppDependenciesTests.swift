@@ -34,6 +34,11 @@ struct AppDependenciesTests {
     }
 
     @Test
+    func privacyPolicyPointsAtTheSite() {
+        #expect(AppDependencies.privacyPolicyURL.absoluteString == "https://katasee.github.io/CleanLog/privacy/")
+    }
+
+    @Test
     func previewFindsWhatsApp() {
         #expect(AppDependencies.preview().urlAvailability.canOpen(WhatsAppLink.probe))
     }

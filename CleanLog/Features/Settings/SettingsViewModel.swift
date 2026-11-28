@@ -21,6 +21,7 @@ final class SettingsViewModel {
     private var stored: MonthEndReminderSettings
 
     let versionText: String
+    let privacyPolicyURL: URL
     var isReminderOn: Bool
     var reminderTime: Date
     private(set) var isPermissionDenied = false
@@ -32,6 +33,7 @@ final class SettingsViewModel {
         permission: any NotificationPermission,
         cloudAccount: any CloudAccount,
         version: AppVersion,
+        privacyPolicyURL: URL,
         calendar: Calendar = .current,
         locale: Locale = .current
     ) {
@@ -40,6 +42,7 @@ final class SettingsViewModel {
         self.cloudAccount = cloudAccount
         self.calendar = calendar
         self.locale = locale
+        self.privacyPolicyURL = privacyPolicyURL
         versionText = String(localized: .settingsVersion(version.number, version.build), locale: locale)
         let reminder = MonthEndReminderSettings.initial
         stored = reminder
