@@ -904,7 +904,8 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 |---|---|---|---|---|---|---|
 | 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
 | 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~37 | merged (PR #60) | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
-| 59 | `feature/CL-59-form-sheet` | `main` | follow-up (spec → Follow-up CL-59) | ~170 | done, PR open | done — SwiftUI self-pass clean; seen on iOS 26.1 (light, dark, AX5) and 18.6 |
+| 59 | `feature/CL-59-form-sheet` | `main` | follow-up (spec → Follow-up CL-59) | ~150 | merged (PR #61) | done — SwiftUI self-pass clean; seen on iOS 26.1 (light, dark, AX5) and 18.6 |
+| 60 | `feature/CL-60-app-icon` | `main` | — (Feature 11's icon, ahead of its spec) | 1 image | done, PR open | build for the iOS 18.6 simulator and Release green |
 
 Notes for the sessions:
 
@@ -935,11 +936,16 @@ Notes for the sessions:
   `accessibilityAction(.escape)` went with the old buttons. **Not mine, left untouched:** `AppIcon.png`,
   `AppIcon-Dark.png` and the icon set's `Contents.json` appeared in the working tree during this branch.
 
+- CL-60 (2026-11-29): the app icon, designed by the user — a teal checkmark on a glass square over the dark
+  backdrop with two teal circles; one 1024 × 1024 light image without alpha, no dark or tinted variant (iOS derives
+  them). It also ends the iOS 18 simulator build failure on the empty icon set (CL-59 notes). Feature 11's spec
+  only records it.
+
 **NEXT:** Feature 11 (first launch, app icon, privacy policy, TestFlight, App Store submission — the user wants
-the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-60-launch-spec`; that branch also
+the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-61-launch-spec`; that branch also
 deletes the iCloud plan and design files and the day-polish plan.
 
-Next free branch number: **CL-61** (CL-16…60 are used or reserved above; CL-26 is the iCloud product-spec
+Next free branch number: **CL-62** (CL-16…61 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
 
 ## Roadmap (v1)
