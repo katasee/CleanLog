@@ -3,12 +3,6 @@ import SwiftUI
 private struct ShowTodayButton: View {
     private enum Layout {
         static let target: CGFloat = 44
-        static let padding = EdgeInsets(
-            top: 10,
-            leading: 16,
-            bottom: 10,
-            trailing: 16
-        )
     }
 
     let action: () -> Void
@@ -17,10 +11,9 @@ private struct ShowTodayButton: View {
         Button(action: action) {
             Text(.todayHeaderShowToday)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.ink)
-                .padding(Layout.padding)
-                .frame(minHeight: Layout.target)
-                .glassSurface(.capsule)
+                .foregroundStyle(Color.accent)
+                .frame(minWidth: Layout.target, minHeight: Layout.target, alignment: .trailing)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
     }

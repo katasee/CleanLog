@@ -902,7 +902,8 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 
 | CL | Branch | Base | Plan tasks | Size | Status | Review |
 |---|---|---|---|---|---|---|
-| 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~420 with docs (a fix set, the natural end) | done, PR open | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
+| 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
+| 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~60 | done, PR open | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
 
 Notes for the sessions:
 
@@ -922,11 +923,15 @@ Notes for the sessions:
   on the form stays. **Check on her phone:** the form from Apartments and from the day plan, and a long press on
   the calendar button.
 
+- CL-58 (2026-11-28): the user saw the «Сьогодні» pill crowd the calendar button on her phone; chose a text link
+  (spec → Follow-up). `ShowTodayButton` lost its glass and padding: accent `subheadline` semibold, 44 pt target,
+  trailing-aligned. The launch spec moves to CL-59.
+
 **NEXT:** Feature 11 (first launch, app icon, privacy policy, TestFlight, App Store submission — the user wants
-the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-58-launch-spec`; that branch also
+the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-59-launch-spec`; that branch also
 deletes the iCloud plan and design files and the day-polish plan.
 
-Next free branch number: **CL-59** (CL-16…58 are used or reserved above; CL-26 is the iCloud product-spec
+Next free branch number: **CL-60** (CL-16…59 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
 
 ## Roadmap (v1)

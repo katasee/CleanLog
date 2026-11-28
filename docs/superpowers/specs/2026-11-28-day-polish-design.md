@@ -63,6 +63,13 @@ future day «27 листопада» wraps, and the subtitle «П'ятниця �
   fine.
 - `DayHeader` and its tests change with it (the subtitle per kind); the Today spec is updated.
 
+## Follow-up (CL-58, 2026-11-28)
+
+On the phone the glass «Сьогодні» pill in row 1 sat almost on top of the calendar button: two glass shapes of
+different size stacked in the trailing column, the pill taller than its row. The user chose (A) «Сьогодні» as an
+accent text link on the subtitle line, no glass, 44 pt target — over (B) both actions in a system toolbar (one
+glass capsule, but a nav bar pushing the screen down ~44 pt). The calendar stays the header's only glass button.
+
 ## Non-goals
 
 - No other change to the form (fields, validation, copy).

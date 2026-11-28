@@ -81,7 +81,7 @@ stay one tap, and nothing on the screen may be a button that leads nowhere.
 ```
   ‹  П'ятниця, 13 листопада  ›            (today: subtitle = weekday, date)
   Сьогодні                         (📅)    (past/future: title = date, subtitle = weekday alone,
-                                            a «Сьогодні» glass button at the end of the subtitle row)
+                                            a «Сьогодні» accent text link at the end of the subtitle row)
  ┌──────────────────────────────────────┐
  │ ● Працюю · з 07:40          (⏸) (■)  │  timer card (today only; hidden on a future day)
  │ 4:12:35                               │
@@ -101,8 +101,8 @@ stay one tap, and nothing on the screen may be a button that leads nowhere.
 ### Header
 
 - Today: subtitle «П'ятниця, 13 листопада» (weekday and date, localized template), title «Сьогодні».
-- Another day: title «12 листопада», subtitle «Четвер», and a «Сьогодні» button (glass) at the end of
-  the subtitle row that jumps back; the title row holds the date and the calendar button, so the date
+- Another day: title «12 листопада», subtitle «Четвер», and a «Сьогодні» text link (accent, no glass,
+  44 pt target; CL-58) at the end of the subtitle row that jumps back; the title row holds the date and the calendar button, so the date
   stays on one line (2026-11-28, CL-57). At accessibility text sizes the buttons go under the text. ‹ and › step one day, any number of days back or
   forward; both are icon buttons with accessibility labels and 44 pt targets.
 
