@@ -2,8 +2,6 @@ import SwiftUI
 
 private enum FormLayout {
     static let rowMinHeight: CGFloat = 44
-    static let buttonSpacing: CGFloat = 12
-    static let buttonsTopPadding: CGFloat = 16
     static let stackedRowSpacing: CGFloat = 4
 }
 
@@ -86,85 +84,28 @@ private struct AccessCodeField: View {
     }
 }
 
-private struct SaveButton: View {
-    let isEnabled: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(.commonActionSave)
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.capsule)
-        .controlSize(.large)
-        .disabled(!isEnabled)
-    }
-}
-
-private struct CancelButton: View {
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(.commonActionCancel)
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
-        .controlSize(.large)
-    }
-}
-
-private struct FormButtons: View {
-    let canSave: Bool
-    let onCancel: () -> Void
-    let onSave: () -> Void
-
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: FormLayout.buttonSpacing) {
-                CancelButton(action: onCancel)
-                SaveButton(isEnabled: canSave, action: onSave)
-            }
-            VStack(spacing: FormLayout.buttonSpacing) {
-                SaveButton(isEnabled: canSave, action: onSave)
-                CancelButton(action: onCancel)
-            }
-        }
-        .padding(.top, FormLayout.buttonsTopPadding)
-    }
-}
-
 private struct FormCard: View {
     @Bindable var viewModel: ApartmentFormViewModel
     let isNameFocused: FocusState<Bool>.Binding
-    let onCancel: () -> Void
-    let onSave: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 0) {
-                VStack(spacing: 0) {
-                    NameField(viewModel: viewModel, isFocused: isNameFocused)
-                    Divider().overlay(Color.hairline)
-                    PriceField(priceText: $viewModel.priceText)
-                    Divider().overlay(Color.hairline)
-                    AccessCodeField(accessCode: $viewModel.accessCode)
-                }
-                .labeledContentStyle(FormRowStyle())
+                NameField(viewModel: viewModel, isFocused: isNameFocused)
                 Divider().overlay(Color.hairline)
-                Toggle(isOn: $viewModel.isReportedSeparately) {
-                    Text(.apartmentsFormFieldSeparate)
-                }
-                .tint(Color.accent)
-                .frame(minHeight: FormLayout.rowMinHeight)
+                PriceField(priceText: $viewModel.priceText)
+                Divider().overlay(Color.hairline)
+                AccessCodeField(accessCode: $viewModel.accessCode)
             }
-            .foregroundStyle(Color.ink)
-            FormButtons(canSave: viewModel.canSave, onCancel: onCancel, onSave: onSave)
+            .labeledContentStyle(FormRowStyle())
+            Divider().overlay(Color.hairline)
+            Toggle(isOn: $viewModel.isReportedSeparately) {
+                Text(.apartmentsFormFieldSeparate)
+            }
+            .tint(Color.accent)
+            .frame(minHeight: FormLayout.rowMinHeight)
         }
+        .foregroundStyle(Color.ink)
         .cardSurface()
     }
 }
@@ -173,10 +114,12 @@ struct ApartmentFormView: View {
     private enum Layout {
         static let margin: CGFloat = 20
         static let maxCardWidth: CGFloat = 480
+        static let initialHeight: CGFloat = 340
     }
 
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel: ApartmentFormViewModel
+    @State private var sheetHeight = Layout.initialHeight
     @FocusState private var isNameFocused: Bool
 
     init(viewModel: ApartmentFormViewModel) {
@@ -184,25 +127,52 @@ struct ApartmentFormView: View {
     }
 
     var body: some View {
-        ScrollView {
-            FormCard(
-                viewModel: viewModel,
-                isNameFocused: $isNameFocused,
-                onCancel: close,
-                onSave: requestSave
-            )
-            .frame(maxWidth: Layout.maxCardWidth)
-            .padding(Layout.margin)
-            .frame(maxWidth: .infinity)
+        NavigationStack {
+            ScrollView {
+                FormCard(viewModel: viewModel, isNameFocused: $isNameFocused)
+                    .frame(maxWidth: Layout.maxCardWidth)
+                    .padding(Layout.margin)
+                    .frame(maxWidth: .infinity)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .screenBackground([])
+            .onScrollGeometryChange(for: CGFloat.self, of: fittedHeight) { _, height in
+                sheetHeight = height
+            }
+            .navigationTitle(Text(verbatim: viewModel.title))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(action: close) {
+                        Label {
+                            Text(.commonActionCancel)
+                        } icon: {
+                            Image(systemName: "xmark")
+                        }
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(action: requestSave) {
+                        Label {
+                            Text(.commonActionSave)
+                        } icon: {
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                    .disabled(!viewModel.canSave)
+                }
+            }
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .screenBackground([])
-        .accessibilityAction(.escape, close)
+        .presentationDetents([.height(sheetHeight)])
         .alert(viewModel.errorMessage ?? "", isPresented: $viewModel.isShowingError) {}
-        .onAppear(perform: focusName)
+        .task(focusName)
     }
 
-    private func focusName() {
+    private func fittedHeight(_ geometry: ScrollGeometry) -> CGFloat {
+        geometry.contentSize.height + geometry.contentInsets.top
+    }
+
+    private func focusName() async {
         isNameFocused = viewModel.isAdding
     }
 

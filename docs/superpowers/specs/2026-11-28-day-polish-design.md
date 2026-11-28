@@ -70,6 +70,21 @@ different size stacked in the trailing column, the pill taller than its row. The
 accent text link on the subtitle line, no glass, 44 pt target — over (B) both actions in a system toolbar (one
 glass capsule, but a nav bar pushing the screen down ~44 pt). The calendar stays the header's only glass button.
 
+## Follow-up (CL-59, 2026-11-29)
+
+The full-height form sheet left a large empty band between the card and the keyboard, and had no title. The user
+chose (A) a sheet fitted to the form, with a title and the actions in the toolbar like the other sheets — over (B)
+the same fitted sheet keeping Cancel / Save under the fields.
+
+- The sheet's height is the form's: `.presentationDetents([.height(h)])`, `h` measured with
+  `onScrollGeometryChange` (content height plus the top inset, which holds the navigation bar), starting from an
+  estimate so the sheet does not resize on open. The keyboard lifts the sheet in one motion; it does not grow it.
+- Toolbar: ✕ (cancellation) and ✓ (confirmation, disabled until the form is valid), the labels «Скасувати» /
+  «Зберегти». Title: «Нова квартира», or «Квартира 106» when editing (new keys `apartments.form.title.new`,
+  `apartments.form.title.edit`).
+- The sheet sits on the screen background, so the card shows on iOS 18's white sheet too. The name field takes
+  focus from `.task` — from `onAppear` it did not on iOS 18.
+
 ## Non-goals
 
 - No other change to the form (fields, validation, copy).
