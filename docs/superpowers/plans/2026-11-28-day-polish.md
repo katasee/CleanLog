@@ -136,3 +136,13 @@ set; under 300 is allowed).
 - [ ] **Step 4: Push, open the PR** (`CL-57: Polish the day header and open the apartment form as a sheet`),
   merge with `gh pr merge <n> --squash`, `git switch main && git pull --ff-only`, create
   `feature/CL-58-launch-spec`, commit the NEXT marker there, stop.
+
+## Plan review (`swiftui-pro`, 2026-11-28)
+
+- `DayPlanView` keeps `.sheet(item: $viewModel.newApartmentForm, content: ApartmentFormView.init)` (the item is the
+  view's only parameter); `ApartmentsView` keeps a closure, since it builds the view model from the item.
+- Task 3: focusing the name field from `onAppear` inside a sheet often does not take, because the sheet is still
+  presenting. If the keyboard does not come up on adding, move the focus to `.task` (it runs after presentation
+  starts) or use `.defaultFocus($isNameFocused, viewModel.isAdding)`; check on the simulator which one works on
+  iOS 18 and 26.
+- No other findings: `sheet(item:)` over `isPresented`, no animation without a value, button actions stay methods.
