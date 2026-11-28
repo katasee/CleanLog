@@ -959,10 +959,10 @@ Brainstorm decisions (the user, 2026-11-29):
 | CL | Branch | Base | Plan tasks | Size | Status | Review |
 |---|---|---|---|---|---|---|
 | 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | merged (PR #63) | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
-| 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~330 (site, workflow, docs) | PR #64 open | done — policy against the spec: 1 fix (below); no Swift |
+| 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~330 (site, workflow, docs) | merged (PR #64); Pages run green, all three URLs 200 | done — policy against the spec: 1 fix (below); no Swift |
 | 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~250 (the natural end of this part) | not started | `swiftui-pro` |
 
-**NEXT:** CL-62 on `feature/CL-62-privacy-site` (created from `main`): plan Task 1. Before merging its PR, check `gh api repos/katasee/CleanLog/pages --jq .build_type` reads `workflow`; if not, stop and ask the user to set Settings → Pages → Source: GitHub Actions.
+**NEXT:** CL-63 on `feature/CL-63-release-config` (created from `main`): plan Tasks 2–3.
 
 Notes for the sessions:
 
