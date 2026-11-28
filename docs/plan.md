@@ -958,11 +958,24 @@ Brainstorm decisions (the user, 2026-11-29):
 
 | CL | Branch | Base | Plan tasks | Size | Status | Review |
 |---|---|---|---|---|---|---|
-| 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | in review | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
-| 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~300 | not started | — (no Swift; check the pages by eye) |
+| 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | merged (PR #63) | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
+| 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~330 (site, workflow, docs) | PR #64 open | done — policy against the spec: 1 fix (below); no Swift |
 | 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~250 (the natural end of this part) | not started | `swiftui-pro` |
 
-**NEXT:** CL-61 — finish the plan review, push, open and merge its PR; then CL-62.
+**NEXT:** CL-62 on `feature/CL-62-privacy-site` (created from `main`): plan Task 1. Before merging its PR, check `gh api repos/katasee/CleanLog/pages --jq .build_type` reads `workflow`; if not, stop and ask the user to set Settings → Pages → Source: GitHub Actions.
+
+Notes for the sessions:
+
+- CL-62 (2026-11-29): Task 1 as planned. `site/` has a two-link `index.html`, `privacy/` and `support/`, each
+  with a Ukrainian card then an English card (`lang="en"`), headings h1 → h2 → h3, one shared `style.css` (the
+  colour tokens as custom properties, dark through `prefers-color-scheme`, `max-width: 40rem`, 16px gutters,
+  `overflow-wrap: anywhere` on the contact lines), no scripts and no web fonts. `pages.yml` uses
+  `actions/checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (the latest majors
+  on 2026-11-29). Checked: served locally, every page and relative link returns 200; not opened in the
+  simulator's Safari. Review: the policy said "the app sends nothing anywhere else" after the WhatsApp line,
+  which contradicted iCloud sync → it now names iCloud sync and the report as the only places data goes.
+  HTML structure, `lang` attributes, link text and the workflow's permissions (`contents: read`, `pages: write`,
+  `id-token: write`) clean.
 
 Next free branch number: **CL-64** (CL-16…63 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
