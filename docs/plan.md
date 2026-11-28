@@ -903,7 +903,7 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 | CL | Branch | Base | Plan tasks | Size | Status | Review |
 |---|---|---|---|---|---|---|
 | 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
-| 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~60 | done, PR open | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
+| 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~37 | merged (PR #60) | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
 
 Notes for the sessions:
 
