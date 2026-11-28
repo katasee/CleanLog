@@ -51,6 +51,7 @@ struct DayHeaderView: View {
                     Text(verbatim: header.subtitle)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     StepButton(
                         systemImage: "chevron.right",
                         label: .todayHeaderNext,
