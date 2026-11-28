@@ -28,7 +28,8 @@ struct SettingsView: View {
                 settings: dependencies.settings,
                 permission: dependencies.notificationPermission,
                 cloudAccount: dependencies.cloudAccount,
-                version: dependencies.appVersion
+                version: dependencies.appVersion,
+                privacyPolicyURL: AppDependencies.privacyPolicyURL
             )
         )
     }
@@ -47,6 +48,7 @@ struct SettingsView: View {
                 if let line = viewModel.storageLine {
                     SettingsStorageSection(line: line)
                 }
+                SettingsPrivacySection(url: viewModel.privacyPolicyURL)
                 SettingsVersionFooter(versionText: viewModel.versionText)
             }
             .scrollContentBackground(.hidden)
@@ -156,6 +158,24 @@ private struct SettingsStorageSection: View {
     }
 }
 
+private struct SettingsPrivacySection: View {
+    let url: URL
+
+    var body: some View {
+        Section {
+            Link(destination: url) {
+                Label {
+                    Text(.settingsPrivacyLink)
+                } icon: {
+                    Image(systemName: "hand.raised")
+                }
+            }
+            .foregroundStyle(Color.accent)
+            .listRowBackground(Color.card)
+        }
+    }
+}
+
 private struct SettingsVersionFooter: View {
     let versionText: String
 
@@ -212,5 +232,13 @@ private struct SettingsVersionFooter: View {
             .sheet(isPresented: .constant(true)) {
                 SettingsView(viewModel: SettingsPreviewData.viewModel(SettingsPreviewData.off, cloud: .storageFull))
             }
+    }
+
+    #Preview("Largest text") {
+        Color.background
+            .sheet(isPresented: .constant(true)) {
+                SettingsView(viewModel: SettingsPreviewData.viewModel(SettingsPreviewData.off))
+            }
+            .dynamicTypeSize(.accessibility5)
     }
 #endif

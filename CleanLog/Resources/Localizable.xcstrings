@@ -1433,6 +1433,23 @@
         }
       }
     },
+    "settings.privacy.link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Політика приватності"
+          }
+        }
+      }
+    },
     "settings.reminder.footer" : {
       "extractionState" : "manual",
       "localizations" : {

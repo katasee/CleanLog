@@ -14,7 +14,8 @@
                 settings: FakeSettingsRepository(reminder),
                 permission: FakeNotificationPermission(authorization),
                 cloudAccount: FakeCloudAccount(status: cloud),
-                version: AppVersion(number: "1.0", build: "7")
+                version: AppVersion(number: "1.0", build: "7"),
+                privacyPolicyURL: AppDependencies.privacyPolicyURL
             )
         }
     }

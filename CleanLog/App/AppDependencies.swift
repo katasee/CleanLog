@@ -49,6 +49,13 @@ final class AppDependencies {
 
     private static let cloudContainerID = "iCloud.com.cleanlog"
 
+    static let privacyPolicyURL: URL = {
+        guard let url = URL(string: "https://katasee.github.io/CleanLog/privacy/") else {
+            preconditionFailure("The privacy policy address is a valid URL literal")
+        }
+        return url
+    }()
+
     static func live() throws -> AppDependencies {
         let container = try ModelContainerFactory.make(.iCloud(containerID: cloudContainerID))
         let apartments = SwiftDataApartmentRepository(container: container)
