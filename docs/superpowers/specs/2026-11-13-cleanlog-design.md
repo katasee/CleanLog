@@ -48,7 +48,7 @@ an Apple Developer account.
 
 - iOS 18.0+, iPhone only, portrait. SwiftUI, SwiftData, Swift Testing, Swift 6.
 - Liquid Glass on iOS 26 (system bars and sheets, plus our own controls), material fallback on 18.
-- Data on the device and in the user's own private iCloud database; no server of ours. No data collection (the App Store still needs a privacy policy page).
+- Data on the device and in the user's own private iCloud database; no server of ours. No data collection (the App Store still needs a privacy policy page: GitHub Pages from `site/`, decided 2026-11-29).
 - Languages: Ukrainian and English (no Polish). Złoty (zł) only for now; no currency setting.
 
 ## Approaches considered
@@ -174,8 +174,9 @@ A sheet opened from a settings button in the Apartments toolbar. Details:
   available, «Зберігається лише на цьому телефоні» ("Kept on this phone only") otherwise, and «Сховище iCloud
   заповнене — дані лише на цьому телефоні» ("iCloud storage is full — data kept on this phone only") when iCloud
   refuses the upload for lack of space (Feature 10).
-- No morning reminder in v1 (dropped 2026-11-26). The privacy policy link comes with the App Store preparation
-  (Feature 11).
+- A «Політика приватності» ("Privacy policy") link to `https://katasee.github.io/CleanLog/privacy/` (Feature 11,
+  `2026-11-29-app-store-readiness-design.md`).
+- No morning reminder in v1 (dropped 2026-11-26).
 
 ## Report format
 
@@ -270,6 +271,5 @@ Details: `2026-11-26-icloud-sync-design.md`.
 
 ## Later (not v1)
 
-- App Store submission: screenshots, description, privacy policy page (its link goes into Settings then).
 - Home-screen widget, Live Activity.
 - PDF/CSV export.

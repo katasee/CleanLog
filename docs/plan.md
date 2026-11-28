@@ -905,7 +905,7 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 | 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
 | 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~37 | merged (PR #60) | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
 | 59 | `feature/CL-59-form-sheet` | `main` | follow-up (spec → Follow-up CL-59) | ~150 | merged (PR #61) | done — SwiftUI self-pass clean; seen on iOS 26.1 (light, dark, AX5) and 18.6 |
-| 60 | `feature/CL-60-app-icon` | `main` | — (Feature 11's icon, ahead of its spec) | 1 image | done, PR open | build for the iOS 18.6 simulator and Release green |
+| 60 | `feature/CL-60-app-icon` | `main` | — (Feature 11's icon, ahead of its spec) | 1 image | merged (PR #62) | build for the iOS 18.6 simulator and Release green |
 
 Notes for the sessions:
 
@@ -941,11 +941,30 @@ Notes for the sessions:
   them). It also ends the iOS 18 simulator build failure on the empty icon set (CL-59 notes). Feature 11's spec
   only records it.
 
-**NEXT:** Feature 11 (first launch, app icon, privacy policy, TestFlight, App Store submission — the user wants
-the submission now, 2026-11-28) — brainstorm with the user on `feature/CL-61-launch-spec`; that branch also
-deletes the iCloud plan and design files and the day-polish plan.
+## Feature 11 — App Store readiness (privacy manifest, encryption answer, privacy policy site)
 
-Next free branch number: **CL-62** (CL-16…61 are used or reserved above; CL-26 is the iCloud product-spec
+Plan: `docs/superpowers/plans/2026-11-29-app-store-readiness.md` · Spec:
+`docs/superpowers/specs/2026-11-29-app-store-readiness-design.md`. The app icon came first (CL-60, the user's PNG).
+
+Brainstorm decisions (the user, 2026-11-29):
+
+- This part covers the privacy manifest, `ITSAppUsesNonExemptEncryption = NO` and the privacy policy with a
+  support page. Screenshots, the App Store Connect record, the CloudKit schema deploy and the upload come after.
+- **The policy lives in this repo on GitHub Pages**, published from `site/` by a workflow (approach A), at
+  `https://katasee.github.io/CleanLog/privacy/` and `…/support/`. Manual step (the user): repository Settings →
+  Pages → Source: GitHub Actions, before the CL-62 PR is merged.
+- **Contact on the pages: `kotalov.developer@gmail.com`**, published on purpose.
+- The user has a banner for the App Store page; what it is and where it goes is open for the screenshots step.
+
+| CL | Branch | Base | Plan tasks | Size | Status | Review |
+|---|---|---|---|---|---|---|
+| 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | in review | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
+| 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~300 | not started | — (no Swift; check the pages by eye) |
+| 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~250 (the natural end of this part) | not started | `swiftui-pro` |
+
+**NEXT:** CL-61 — finish the plan review, push, open and merge its PR; then CL-62.
+
+Next free branch number: **CL-64** (CL-16…63 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
 
 ## Roadmap (v1)
@@ -965,7 +984,8 @@ branches as above.
 9. Settings and reminders — done (CL-46…51).
 10. iCloud sync (spec: "iCloud sync"): private CloudKit database, remote-change refresh, duplicate
     merging, the iCloud status line in Settings. Logic, then UI.
-11. First launch, app icon, privacy policy, TestFlight (Bundle ID `com.cleanlog` settled in Feature 10; deploy the
-    CloudKit schema to Production before the first build).
+11. App Store readiness: icon (CL-60), privacy manifest, encryption answer, privacy policy site (CL-61…63); then
+    first launch check, screenshots, App Store Connect, the CloudKit schema deploy to Production, TestFlight,
+    submission.
 
 Later: Live Activity, home-screen widget, PDF/CSV export.
