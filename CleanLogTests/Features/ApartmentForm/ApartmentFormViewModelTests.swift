@@ -42,6 +42,11 @@ struct ApartmentFormViewModelTests {
         #expect(!form.canSave)
     }
 
+    @Test func titlesANewAndAnEditedApartment() {
+        #expect(makeForm(editing: nil, suggestedName: "107").title == "Нова квартира")
+        #expect(makeForm(editing: a100).title == "Квартира 100")
+    }
+
     @Test func prefillsTheSuggestedNameForANewApartment() {
         let form = makeForm(editing: nil, suggestedName: "107")
 

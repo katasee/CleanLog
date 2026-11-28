@@ -326,6 +326,40 @@
         }
       }
     },
+    "apartments.form.title.edit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apartment %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Квартира %@"
+          }
+        }
+      }
+    },
+    "apartments.form.title.new" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New apartment"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нова квартира"
+          }
+        }
+      }
+    },
     "calendar.action.close" : {
       "extractionState" : "manual",
       "localizations" : {

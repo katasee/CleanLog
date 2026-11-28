@@ -14,6 +14,7 @@ final class ApartmentFormViewModel: Identifiable {
     var priceText: String
     var accessCode: String
     var isReportedSeparately: Bool
+    let title: String
     private(set) var nameError: String?
     private(set) var errorMessage: String?
 
@@ -31,6 +32,7 @@ final class ApartmentFormViewModel: Identifiable {
         priceText = apartment.map { MoneyInput.string($0.price, locale: locale) } ?? ""
         accessCode = apartment?.accessCode ?? ""
         isReportedSeparately = apartment?.isReportedSeparately ?? false
+        title = Self.title(editing: apartment, locale: locale)
     }
 
     var isAdding: Bool {
@@ -59,6 +61,13 @@ final class ApartmentFormViewModel: Identifiable {
             errorMessage = String(localized: .apartmentsFormErrorSave)
         }
         return false
+    }
+
+    private static func title(editing apartment: Apartment?, locale: Locale) -> String {
+        guard let apartment else {
+            return String(localized: .apartmentsFormTitleNew, locale: locale)
+        }
+        return String(localized: .apartmentsFormTitleEdit(apartment.name), locale: locale)
     }
 
     private var draft: ApartmentDraft? {
