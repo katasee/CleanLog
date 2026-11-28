@@ -958,11 +958,11 @@ Brainstorm decisions (the user, 2026-11-29):
 
 | CL | Branch | Base | Plan tasks | Size | Status | Review |
 |---|---|---|---|---|---|---|
-| 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | in review | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
+| 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | merged (PR #63) | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
 | 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~300 | not started | — (no Swift; check the pages by eye) |
 | 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~250 (the natural end of this part) | not started | `swiftui-pro` |
 
-**NEXT:** CL-61 — finish the plan review, push, open and merge its PR; then CL-62.
+**NEXT:** CL-62 on `feature/CL-62-privacy-site` (created from `main`): plan Task 1. Before merging its PR, check `gh api repos/katasee/CleanLog/pages --jq .build_type` reads `workflow`; if not, stop and ask the user to set Settings → Pages → Source: GitHub Actions.
 
 Next free branch number: **CL-64** (CL-16…63 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
