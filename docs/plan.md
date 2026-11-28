@@ -902,7 +902,7 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 
 | CL | Branch | Base | Plan tasks | Size | Status | Review |
 |---|---|---|---|---|---|---|
-| 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~420 with docs (a fix set, the natural end) | done, PR open | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
+| 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
 
 Notes for the sessions:
 
