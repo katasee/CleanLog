@@ -54,13 +54,6 @@ struct DayView: View {
     var body: some View {
         List {
             Section {
-                DayHeaderView(
-                    header: viewModel.header,
-                    onStep: onStep,
-                    onShowToday: onShowToday,
-                    onShowCalendar: onShowCalendar
-                )
-                .modifier(CardRow(insets: Layout.cardInsets))
                 if let timer = viewModel.timer {
                     TimerCardView(
                         viewModel: viewModel,
@@ -77,6 +70,15 @@ struct DayView: View {
                     EmptyDayView(viewModel: viewModel, onAddApartments: planDay)
                         .modifier(CardRow(insets: Layout.cardInsets))
                 }
+            } header: {
+                DayHeaderView(
+                    header: viewModel.header,
+                    onStep: onStep,
+                    onShowToday: onShowToday,
+                    onShowCalendar: onShowCalendar
+                )
+                .textCase(nil)
+                .listRowInsets(Layout.cardInsets)
             }
             if !viewModel.rows.isEmpty {
                 DayListView(viewModel: viewModel, onAddApartment: planDay)
