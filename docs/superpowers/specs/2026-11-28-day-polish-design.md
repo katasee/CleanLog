@@ -28,15 +28,16 @@ the fragile animation code. Replaces the popup decision in the Apartments spec (
   still focuses the name field; editing does not.
 - Goes away: the full-screen cover, `presentationBackground(.clear)`, the material backdrop, `isShown` with its
   fade and scale, the close-then-dismiss animation, and the three no-slide transactions.
-- Builder's call: the detent (sized to the content, or `.medium` / `.large`) — whatever keeps Save above the
-  keyboard on an iPhone 16 and an SE-size screen with the keyboard up; check on the simulator.
+- Built (CL-57): the default large sheet on the screen background. A `.medium` sheet grew to large when the
+  keyboard rose on the iPhone 16 — a second motion — and the system sheet's white hid the white form card.
 
 ## 2. The calendar button is not clipped
 
 **Problem.** The day header sits inside a `List` row with zero horizontal insets. The interactive glass on
 iOS 26 grows while pressed, and the list cell clips it at the row's edge.
 
-**Design.** The pressed glass button must be fully visible. Builder's call how — room inside the row, or the
+**Design.** The pressed glass button must be fully visible. Built (CL-57): the header is the first section's
+header, which does not clip; widening the row with negative insets did not help. Builder's call how — room inside the row, or the
 header outside the clipping cell — checked on the iOS 26 simulator by pressing the button. The header keeps
 scrolling with the day, and its edges stay aligned with the cards below.
 

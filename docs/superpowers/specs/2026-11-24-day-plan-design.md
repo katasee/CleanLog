@@ -116,8 +116,8 @@ plan, so it is the last thing before the app goes to the user.
 - The view model observes both streams while the sheet is open. An apartment that lands on the day
   (elsewhere) or leaves the template disappears from the tiles and from the selection; a price change
   updates the tile and the sum.
-- **«Нова»** presents the apartment form exactly as the Apartments tab does — a full-screen cover, here
-  over the sheet — so the form keeps its own backdrop, animation and Cancel / Save buttons and needs no
+- **«Нова»** presents the apartment form exactly as the Apartments tab does — a system sheet since CL-57
+  (a full-screen cover before), here over the sheet — so the form keeps its own backdrop, animation and Cancel / Save buttons and needs no
   rework (Claude's call, after the builder check: pushing it would mean a second layout of the form).
   The form's view model must hand back the created `Apartment` (today `save()` returns `Bool` and drops
   it); the sheet's view model then adds its ID to the selection. The template stream brings the tile itself.
