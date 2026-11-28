@@ -904,7 +904,7 @@ for the form (approach A) and the header sketch «‹ П'ятниця ›  [Сь
 |---|---|---|---|---|---|---|
 | 57 | `feature/CL-57-day-polish` | `main` | 1–4 | ~444 with docs (a fix set, the natural end) | merged (PR #59) | done — SwiftUI plan review: 1 note; final review: 2 fixes (below) |
 | 58 | `feature/CL-58-today-link` | `main` | follow-up (spec → Follow-up) | ~37 | merged (PR #60) | done — SwiftUI self-pass clean; seen on the iOS 26.1 simulator, light and dark |
-| 59 | `feature/CL-59-form-sheet` | `main` | follow-up (spec → Follow-up CL-59) | ~170 | done, PR open | done — SwiftUI self-pass clean; seen on iOS 26.1 (light, dark, AX5) and 18.6 |
+| 59 | `feature/CL-59-form-sheet` | `main` | follow-up (spec → Follow-up CL-59) | ~150 | merged (PR #61) | done — SwiftUI self-pass clean; seen on iOS 26.1 (light, dark, AX5) and 18.6 |
 
 Notes for the sessions:
 
