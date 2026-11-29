@@ -960,10 +960,11 @@ Brainstorm decisions (the user, 2026-11-29):
 |---|---|---|---|---|---|---|
 | 61 | `feature/CL-61-launch-spec` | `main` | — (spec, plan, product spec; deletes the iCloud plan and design and the day-polish plan) | ~350 added + ~665 deleted (docs; the deletions are the planned clean-up) | merged (PR #63) | plan review done — swiftui-pro: 1 fix (Label row, in the plan) |
 | 62 | `feature/CL-62-privacy-site` | `main` | 1 | ~330 (site, workflow, docs) | merged (PR #64); Pages run green, all three URLs 200 | done — policy against the spec: 1 fix (below); no Swift |
-| 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~145 (the natural end of this part) | done, PR open | done — swiftui-pro and SOLID / clean-code: no findings |
+| 63 | `feature/CL-63-release-config` | `main` | 2–3 | ~145 (the natural end of this part) | merged (PR #65) | done — swiftui-pro and SOLID / clean-code: no findings |
+| 64 | `feature/CL-64-schema-deployed` | `main` | — (records the CloudKit schema deploy) | docs only | done, PR open | no code |
 
-**NEXT:** after CL-63 merges, the next part of Feature 11 (screenshots, the App Store Connect record, the CloudKit
-schema deploy, the upload): brainstorm first.
+**NEXT:** the next part of Feature 11 (screenshots, the App Store Connect record, the upload to TestFlight):
+brainstorm first. The CloudKit schema is already in Production (CL-64 notes).
 
 Notes for the sessions:
 
@@ -989,7 +990,20 @@ Notes for the sessions:
   green. Not checked by eye: the preview in light, dark and AX5 (no preview renderer in the session) — the user
   checks the row on the phone and that it opens the policy in Safari.
 
-Next free branch number: **CL-64** (CL-16…63 are used or reserved above; CL-26 is the iCloud product-spec
+- CL-64 (2026-11-29): **the CloudKit schema is deployed to Production** (container `iCloud.com.cleanlog`): the four
+  record types, indexes for Apartment, DayEntry and WorkDay, the standard `_world` / `_icloud` / `_creator` roles.
+  Development was incomplete — no `CD_WorkSessionRecord`, no `CD_accessCode`, no `CD_manualDurationSeconds`
+  (CloudKit creates a field only when a saved record carries it). `initializeCloudKitSchema` from a throwaway
+  DEBUG build failed with `QUOTA_EXCEEDED`: the only iCloud account at hand (on the phone and the simulator) has
+  a full storage. So the missing parts were **added by hand in the Console**, types copied from the fields Core
+  Data had created itself: `CD_accessCode` String, `CD_manualDurationSeconds` Int(64), and `CD_WorkSessionRecord`
+  with `CD_entityName`, `CD_id`, `CD_day` String, `CD_position` Int(64), `CD_start`, `CD_end` Date/Time, no
+  indexes. Risk: helper record types Core Data might create are absent — on the first TestFlight build, check the
+  sync (run the timer) with an iCloud account that has space and watch the Production logs for schema errors; a
+  missing type or field can still be deployed (Production only refuses deletions and type changes). From now on
+  every `SchemaV1` change needs a Development update and a Production deploy before it ships.
+
+Next free branch number: **CL-65** (CL-16…64 are used or reserved above; CL-26 is the iCloud product-spec
 decision, merged as PR #24).
 
 ## Roadmap (v1)
